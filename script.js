@@ -32,19 +32,20 @@ const PROJECTS = [
     demo: "https://blessings-boutique.onrender.com/",
   },
 ];
-const GALLERY = [
+const GALLERY_CATS = [
   "Logo design",
   "Social media posts",
   "Poster design",
   "Video content",
   "Branding",
   "SEO and campaigns",
-].map((c) => ({
-  t: c + " sample",
-  c,
-  d: "Placeholder, not real client work. Replace with your project.",
-  s: "Add tools used",
-}));
+];
+// Put your real creative work here. Image files go in images/gallery/
+const GALLERY = [
+  { t: "SocialFlow: logo design", c: "Logo design", image: "images/gallery/socialflow-logo.jpg", d: "Logo design for SocialFlow, built around an SF monogram with the tagline Connect. Automate. Elevate.", s: "" },
+  { t: "Blessings Boutique: logo design", c: "Logo design,Branding", image: "images/gallery/blessings-logo.jpg", d: "Logo design for Blessings Boutique, part of the boutique branding work.", s: "" },
+  { t: "ID card design", c: "Branding", image: "images/gallery/id-card.jpg", d: "Personal ID card design for a video editor profile.", s: "" },
+];
 // ==================================
 
 // ========== HELPERS ==========
@@ -183,25 +184,26 @@ function show(p) {
     "</p>";
   $("#dlg").showModal();
 }
-function list(f, g, data) {
-  const cats = ["All", ...new Set(data.flatMap((p) => p.c.split(",")))];
+function list(f, g, data, extra = []) {
+  const cats = ["All", ...new Set([...extra, ...data.flatMap((p) => p.c.split(","))])];
+  $(f).innerHTML = "";
   pick($(f), cats, (i, c) => {
     $(g).innerHTML = "";
-    data
-      .filter((p) => !i || p.c.split(",").includes(c))
-      .forEach((p) => {
-        const k = el(
-          $(g),
-          "article",
-          `<div class="thumb">${p.image ? `<img src="${p.image}" alt="">` : p.c.split(",")[0]}</div><h3>${p.t}</h3><p>${p.s}</p>`,
-          "card",
-        );
-        el(k, "button", "View details").onclick = () => show(p);
-      });
+    const items = data.filter((p) => !i || p.c.split(",").includes(c));
+    if (!items.length) el($(g), "p", "New work in this category is coming soon.", "empty");
+    items.forEach((p) => {
+      const k = el(
+        $(g),
+        "article",
+        `<div class="thumb">${p.image ? `<img src="${p.image}" alt="" loading="lazy" onerror="this.remove()">` : p.c.split(",")[0]}</div><h3>${p.t}</h3><p>${p.s || ""}</p>`,
+        "card",
+      );
+      el(k, "button", "View details").onclick = () => show(p);
+    });
   });
 }
 list("#pf", "#pg", PROJECTS);
-list("#gf", "#gg", GALLERY);
+list("#gf", "#gg", GALLERY, GALLERY_CATS);
 Object.entries({
   Languages: "Python, JavaScript",
   Web: "HTML5, CSS3, React.js, Bootstrap, Tailwind CSS, FastAPI, REST APIs",
@@ -236,7 +238,6 @@ $("#form").onsubmit = async (e) => {
   }
 };
 
-
 // ========== IMAGE TILT ==========
 document.querySelectorAll(".art").forEach((a) => {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
@@ -257,3 +258,12 @@ const MOD = {
   Semesters: "Organises the academic terms",
 };
 pick($("#mods"), Object.keys(MOD), (i, n) => ($("#mod").textContent = MOD[n]));
+
+// ========== CARD CLICK ANIMATION ==========
+document.addEventListener("click", (e) => {
+  const c = e.target.closest(".card");
+  if (!c) return;
+  c.classList.remove("pop");
+  void c.offsetWidth;
+  c.classList.add("pop");
+});

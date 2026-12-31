@@ -26,28 +26,17 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="load">codecraft | benish</div>
+    <div id="load">
+      <div class="ld-logo"></div>
+      <div class="ld-name">codecraft</div>
+      <div class="ld-bar"><i></i></div>
+    </div>
     <div id="bar"></div>
 
     <!-- ========== NAVBAR ========== -->
     <header>
       <a class="brand" href="#home" style="text-decoration: none">
-        <svg width="38" height="38" viewBox="0 0 100 100" aria-label="Logo">
-          <mask id="m">
-            <rect width="100" height="100" fill="#fff" />
-            <circle cx="68" cy="14" r="23" />
-            <path d="M13 58l18 16q-17 7-18-16M42 72l29-18q5 25-29 18" />
-          </mask>
-          <ellipse
-            cx="50"
-            cy="54"
-            rx="44"
-            ry="42"
-            transform="rotate(-35 50 54)"
-            fill="currentColor"
-            mask="url(#m)"
-          />
-        </svg>
+        <span class="logo" role="img" aria-label="codecraft logo"></span>
         codecraft
       </a>
       <nav id="nav"></nav>
@@ -64,7 +53,6 @@
       </div>
     </header>
     <main>
-
       <!-- ========== HOME ========== -->
       <section id="home" class="split">
         <div>
@@ -123,6 +111,36 @@
             I work across frontend and backend with Python, JavaScript, FastAPI and PostgreSQL, and
             bring the same care to branding and content.
           </p>
+
+          <div class="stats">
+            <div><b>3</b><span>Internships</span></div>
+            <div><b>3</b><span>Projects</span></div>
+            <div><b>19</b><span>Odoo version, current focus</span></div>
+          </div>
+          <h3>How I work</h3>
+          <ol class="steps">
+            <li>
+              <b>Understand the need.</b> I customize Sales workflows and features around what the
+              business actually requires.
+            </li>
+            <li>
+              <b>Build it properly.</b> Odoo modules in Python, ORM and XML, React front ends and
+              FastAPI back ends on PostgreSQL.
+            </li>
+            <li>
+              <b>Secure and test.</b> Access rights, groups and record rules, then debugging and
+              testing before hand-off.
+            </li>
+          </ol>
+          <h3>At a glance</h3>
+          <dl class="facts">
+            <dt>Based in</dt>
+            <dd>Kanyakumari, India</dd>
+            <dt>Education</dt>
+            <dd>BE, Electronics and Communication, 2026</dd>
+            <dt>Works across</dt>
+            <dd>Web development, Odoo ERP, digital marketing and design</dd>
+          </dl>
         </div>
       </section>
 
@@ -315,6 +333,8 @@
       <div id="dc"></div>
       <form method="dialog"><button>Close</button></form>
     </dialog>
+    <script src="firebase-config.js"></script>
     <script src="script.js"></script>
+    <script src="admin.js"></script>
   </body>
 </html>
